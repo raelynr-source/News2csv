@@ -15,10 +15,10 @@ Linux) or PowerShell (Windows), then run:
 
 ```sh
 git clone https://github.com/raelynr-source/News2csv.git
-cd News2csv-main
+cd News2csv
 ```
 
-`git clone` downloads the project. `cd News2csv-main` moves your terminal
+`git clone` downloads the project. `cd News2csv` moves your terminal
 into the downloaded project folder, where you should run the rest of the
 commands in this guide.
 
