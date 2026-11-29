@@ -34,13 +34,13 @@ commands in this guide.
 macOS or Linux:
 
 ```sh
-cd ~/Downloads/News2csv-main
+cd ~/Downloads/News2csv
 ```
 
 Windows PowerShell:
 
 ```powershell
-cd ~\Downloads\News2csv-main
+cd ~\Downloads\News2csv
 ```
 
 If you extracted it somewhere else, use that folder's path instead.
