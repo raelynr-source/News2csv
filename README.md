@@ -25,7 +25,7 @@ commands in this guide.
 ### Option 2: Download a ZIP
 
 1. Open the
-   [repository on GitHub](https://github.com/raelynr-source/News2csv.git).
+   [repository on GitHub](https://github.com/raelynr-source/News2csv).
 2. Select the green **Code** button, then select **Download ZIP**.
 3. Extract the downloaded ZIP file.
 4. Open Terminal or PowerShell and move into the extracted folder. For example,
