@@ -1,7 +1,12 @@
-# CloakBrowser DuckDuckGo News Scraper
+# DuckDuckGo News Scraper (ddgs)
 
-This is a Python tool that searches DuckDuckGo News with CloakBrowser and
-produces one CSV of search results for each topic.
+This is a Python tool that searches DuckDuckGo News with the
+[ddgs](https://pypi.org/project/ddgs/) library and produces one CSV of search
+results for each topic. No browser is needed.
+
+This is a fork of
+[raelynr-source/News2csv](https://github.com/raelynr-source/News2csv), which
+used CloakBrowser.
 
 ## Download the project
 
@@ -14,7 +19,7 @@ If [Git](https://git-scm.com/downloads) is installed, open Terminal (macOS or
 Linux) or PowerShell (Windows), then run:
 
 ```sh
-git clone https://github.com/raelynr-source/News2csv.git
+git clone https://github.com/raywalz/News2csv.git
 cd News2csv
 ```
 
@@ -25,49 +30,34 @@ commands in this guide.
 ### Option 2: Download a ZIP
 
 1. Open the
-   [repository on GitHub](https://github.com/raelynr-source/News2csv).
+   [repository on GitHub](https://github.com/raywalz/News2csv).
 2. Select the green **Code** button, then select **Download ZIP**.
-3. Extract the downloaded ZIP file.
+3. Extract the downloaded ZIP file. GitHub names the ZIP `News2csv-main.zip`,
+   so the extracted folder is called `News2csv-main`.
 4. Open Terminal or PowerShell and move into the extracted folder. For example,
    if it was extracted in your Downloads folder:
 
 macOS or Linux:
 
 ```sh
-cd ~/Downloads/News2csv
+cd ~/Downloads/News2csv-main
 ```
 
 Windows PowerShell:
 
 ```powershell
-cd ~\Downloads\News2csv
+cd ~\Downloads\News2csv-main
 ```
+
+Windows **Extract All** often puts the project one folder deeper, in
+`News2csv-main\News2csv-main`. If `dir` doesn't list `scraper.py`, run
+`cd News2csv-main` once more.
 
 If you extracted it somewhere else, use that folder's path instead.
 
 ## Install
 
 You need Python 3.10 or newer.
-
-### Ubuntu Linux prerequisite
-
-On Linux, install Microsoft TrueType core fonts before running the scraper.
-Having these common browser fonts available helps CloakBrowser present a more
-typical browser environment and reduces the chance of DuckDuckGo blocking it.
-
-On Ubuntu, run:
-
-```sh
-sudo apt update
-sudo apt install software-properties-common
-sudo add-apt-repository multiverse
-sudo apt update
-sudo apt install ttf-mscorefonts-installer
-sudo fc-cache -f -v
-```
-
-The installer may show a Microsoft font license screen. Use **Tab** to select
-**OK** or **Yes**, then press **Enter** to accept it and continue.
 
 ### macOS and Linux
 
@@ -79,7 +69,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m cloakbrowser install
 ```
 
 ### Windows PowerShell
@@ -99,9 +88,6 @@ py -m venv .venv
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-
-# Download CloakBrowser's Chromium
-python -m cloakbrowser install
 
 # Run the scraper
 python .\scraper.py "Apple" "Bottom" "Jeans"
@@ -134,7 +120,7 @@ python scraper.py "age verification law" --max-results 50
 ## Rate limits
 
 DuckDuckGo may temporarily rate limit repeated searches. The script defaults to
-25 results per query, waits 60-90 seconds between successful searches, and
+25 results per query, waits 15-30 seconds between successful searches, and
 caches successful responses for 24 hours in `.search_cache`. Re-running the same
 query with the same options during that window uses the cache instead of making
 another DuckDuckGo request.
@@ -160,7 +146,7 @@ python scraper.py \
   --continue-on-error
 ```
 
-If a search fails or DuckDuckGo returns a block/challenge page, the script
+If a search fails or DuckDuckGo rate limits the request, the script
 retries 3 times with longer waits between retries. To keep going when one query
 keeps failing, add:
 
@@ -171,15 +157,15 @@ python scraper.py "age verification law" "data breach federal" --continue-on-err
 Use `--refresh` when you want fresh results even if there is a valid cache entry,
 or `--no-cache` to disable caching completely.
 
-For a visible browser window while debugging, add:
+If you are being rate limited, you can route requests through a proxy:
 
 ```sh
-python scraper.py "age verification law" --max-results 3 --headed
+python scraper.py "age verification law" --proxy socks5h://127.0.0.1:9150
 ```
 
 ## Tests
 
-The default tests use local HTML fixtures and do not make live DuckDuckGo
+The default tests use a fake ddgs client and do not make live DuckDuckGo
 requests:
 
 ```sh
