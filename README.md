@@ -4,10 +4,6 @@ This is a Python tool that searches DuckDuckGo News with the
 [ddgs](https://pypi.org/project/ddgs/) library and produces one CSV of search
 results for each topic. No browser is needed.
 
-This is a fork of
-[raelynr-source/News2csv](https://github.com/raelynr-source/News2csv), which
-used CloakBrowser.
-
 ## Download the project
 
 Before installing anything, download this repository and open a terminal in its
