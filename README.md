@@ -14,7 +14,7 @@ If [Git](https://git-scm.com/downloads) is installed, open Terminal (macOS or
 Linux) or PowerShell (Windows), then run:
 
 ```sh
-git clone https://github.com/raelynr-source/News2csv/.git
+git clone https://github.com/raelynr-source/News2csv.git
 cd News2csv-main
 ```
 
